@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHORDDECK</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./chordgen.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <span class="logo-icon">♩</span>
+                <span class="logo-text">CHORDDECK</span>
+            </a>
+            <nav class="main-nav">
+                <a href="./index.html" class="nav-link active" aria-current="page">Home</a>
+                <a href="#" class="nav-link">Features</a>
+                <a href="#" class="nav-link">Pricing</a>
+                <a href="#" class="nav-link">FAQs</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+            <div class="auth-nav">
+                <a href="#" class="btn-ghost">Login</a>
+                <a href="#" class="btn-primary-sm">Sign up</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="section-label">
+        <span>● CHORD PRACTICE</span>
+    </div>
+
+    <div class="py-3 mb-4 border-bottom container">
+        <div class="first card">
+            <div class="card-role">Play Now</div>
+            <p id="queue1"></p>
+        </div>
+        <div class="second card">
+            <div class="card-role">Next Up</div>
+            <p id="queue2"></p>
+            <div class="card-glow"></div>
+        </div>
+        <div class="second card">
+            <div class="card-role">On Deck</div>
+            <p id="queue3"></p>
+        </div>
+    </div>
+
+    <div class="button">
+        <button onclick="chordInitializer()">▶ Start</button>
+        <button onclick="stopChordPractice()" style="margin-left: 50px;">■ Stop</button>
+        <label for="tempoid" style="margin-left: 50px;">Tempo (BPM)</label>
+        <input type="number" id="tempoid" name="tempoid">
+        <button onclick="saveValue()">Submit</button>
+    </div>
+
+</body>
+</html>

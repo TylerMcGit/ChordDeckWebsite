@@ -1,52 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHORDDECK</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChordDeck</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-
-    <header class="site-header">
-        <div class="header-inner">
-            <a href="/" class="logo">
-                <span class="logo-icon">♩</span>
-                <span class="logo-text">CHORDDECK</span>
-            </a>
-            <nav class="main-nav">
-                <a href="#" class="nav-link active" aria-current="page">Home</a>
-                <a href="#" class="nav-link">Features</a>
-                <a href="#" class="nav-link">Pricing</a>
-                <a href="#" class="nav-link">FAQs</a>
-                <a href="#" class="nav-link">About</a>
-            </nav>
-            <div class="auth-nav">
-                <a href="#" class="btn-ghost">Login</a>
-                <a href="#" class="btn-primary-sm">Sign up</a>
-            </div>
-        </div>
-    </header>
-
-    <div class="px-4 py-5 my-5 text-center hero-section">
-        <div class="hero-badge">● FREE TO USE</div>
-        <img class="d-block mx-auto hero-img" src="./Images/ChorddeckTitlePagePicture.png" alt="ChordDeck" width="80%" height="100%">
-
-        <div class="col-lg-6 mx-auto">
-            <p class="lead mb-4 hero-sub">Master every chord on the piano. Practice at your own tempo, track your progress, and build muscle memory that lasts.</p>
-            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center hero-btns">
-                <a href="./practice.html">
-                    <button type="button" class="btn-hero-primary">▶ Start Practicing</button>
-                </a>
-                <button type="button" class="btn-hero-secondary">Custom mode</button>
-            </div>
-        </div>
+ 
+  <nav class="navbar">
+    <span class="logo">CHORDDECK</span>
+    <div class="nav-links">
+      <a href="practice.html" class="nav-btn">Practice</a>
+      <a href="#" class="nav-btn muted">Custom</a>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </nav>
+ 
+  <main class="hero">
+    <h1 class="hero-title">Learn Chords.<br>One at a Time.</h1>
+    <p class="hero-sub">A simple tool to practice piano chords at any tempo.</p>
+ 
+    <div class="card-preview">
+      <span class="now-playing">NOW PLAYING</span>
+      <div class="chord-name">Cm7</div>
+      <div class="piano-keys">
+        <div class="key white active"></div>
+        <div class="key black active"></div>
+        <div class="key white"></div>
+        <div class="key black active"></div>
+        <div class="key white active"></div>
+        <div class="key black"></div>
+        <div class="key white"></div>
+        <div class="key black active"></div>
+        <div class="key white active"></div>
+      </div>
+    </div>
+ 
+    <div class="home-buttons">
+      <a href="practice.html" class="btn-primary">Start Practice</a>
+      <a href="#" class="btn-secondary">Custom (Coming Soon)</a>
+    </div>
+  </main>
+ 
 </body>
 </html>

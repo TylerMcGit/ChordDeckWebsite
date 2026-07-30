@@ -86,16 +86,24 @@ let myQueue
 let cardId
 let metronomeId
 let ms = 1000; //this is 60bpm
+const metronome = new Audio('./Audio/NewMetronome.mp3')
 
-function saveValue() { //make so if tempo is empty you cant press the button
-    let tempo = 120; 
-    tempo = parseInt(document.getElementById("tempoid").value);
-    ms = (60 / tempo) * 1000;
-    console.log("Tempo: " + tempo + " -> ms: " + ms);
-    chordInitializer();
+function saveValue() { 
+    let tempo = 120
+    if (document.getElementById('tempoID').value) {
+        tempo = document.getElementById('tempoID').value;
+        ms = (60 / tempo) * 1000;
+    }
+    else {
+        ms = 1000
+    }
+    console.log("Tempo: " + tempo + " turned into milliseconds: " + ms);
+    
+    metronome.play();
+    chordInitializer(ms);
 }
 
-function chordInitializer(){
+function chordInitializer(ms){
     clearInterval(cardId);
     CardId = null;
     clearInterval(metronomeId);
@@ -108,33 +116,30 @@ function chordInitializer(){
     myQueue.enqueue(chordBank[random()]);
     myQueue.displayNode();
 
+    metronome.play();
     cardId = setInterval(chordPractice, ms);
-    metronomeId = setInterval(playClickSound, ms);
+
 }
 
 function chordPractice() {
     myQueue.dequeue();
     myQueue.enqueue(chordBank[random()]);
+    metronome.play();
     myQueue.displayNode();
 }
 
 function stopChordPractice() {
     clearInterval(cardId);
-    CardId = null;
+    cardId = null;
     clearInterval(metronomeId);
     metronomeId = null;
     console.log("Clearing queue..");
     myQueue.dequeue();
     myQueue.dequeue();
     myQueue.dequeue();
-    document.getElementById("queue1").innerHTML = "";
-    document.getElementById("queue2").innerHTML = "";
-    document.getElementById("queue3").innerHTML = "";
+    myQueue.displayNode();
 }
 
-function playClickSound () {
-    const metronome = new Audio('./Audio/NewMetronome.mp3')
-    metronome.play();
 
-}
+
 
